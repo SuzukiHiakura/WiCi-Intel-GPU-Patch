@@ -15,7 +15,7 @@ All results in this table come from one test system. It runs Windows 10 Educatio
 | Upstream version | Exact upstream revision | Status on this system | Patch or release |
 | --- | --- | --- | --- |
 | 0.1.3 source | [`aa957de`](https://github.com/wici-ai/inferssd/commit/aa957de2958e8e6df84f87da49b8b4d55484b5bb) | **Patched inference verified.** GPT-OSS 120B and DeepSeek V4.1 Flash 1017 completed the bounded runs below. | [Intel B70 patch](0001-WiCi-Intel-B70.patch), [DeepSeek patch](0002-DeepSeek-V4.1-Flash-1017.patch), [benchmarks](BENCHMARKS.md) |
-| 261201.432 | [`c4dcdb2`](https://github.com/wici-ai/inferssd/commit/c4dcdb24f7bd930cee605977f360632d98f5b11b) | **Stock package launches and detects the B70.** Model inference and SSD streaming verification are pending. | [Upstream Windows x64 Vulkan release](https://github.com/wici-ai/inferssd/releases/tag/261201.432) |
+| 261201.432 | [`c4dcdb2`](https://github.com/wici-ai/inferssd/commit/c4dcdb24f7bd930cee605977f360632d98f5b11b) | **Stock package launches and detects the B70.** The stock routed-expert GPU cache targets CUDA and ROCm. The 0.1.3 patch fails the apply check on this revision. B70-only inference and SSD streaming verification are pending. | [Upstream Windows x64 Vulkan release](https://github.com/wici-ai/inferssd/releases/tag/261201.432), [expert runtime design](https://github.com/wici-ai/inferssd/blob/261201.432/docs/architecture.md#expert-sources-and-caching) |
 
 Match the upstream version and exact revision before applying a patch. Future patch releases will identify the upstream tag and patch revision, for example `inferssd-<upstream-tag>-b70-p1`.
 
