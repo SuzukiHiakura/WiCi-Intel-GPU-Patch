@@ -8,6 +8,17 @@ This project adds Intel GPU support to WiCi/InferSSD on Windows through Vulkan. 
 
 SSD expert streaming limits resident GPU-memory use. Slow generation is the tradeoff; the measured speed and memory use are shown below.
 
+## Tested InferSSD versions
+
+All results in this table come from one test system. It runs Windows 10 Education 22H2 x64 (build 19045) on an MSI Z390-A PRO with an Intel Core i7-8700K, 64 GiB of DDR4 RAM (2 × 32 GiB at 3200 MT/s), and an Intel Arc Pro B70 32 GB using Vulkan. See the [recorded hardware and driver details](HARDWARE.json). Other systems and configurations need their own validation.
+
+| Upstream version | Exact upstream revision | Status on this system | Patch or release |
+| --- | --- | --- | --- |
+| 0.1.3 source | [`aa957de`](https://github.com/wici-ai/inferssd/commit/aa957de2958e8e6df84f87da49b8b4d55484b5bb) | **Patched inference verified.** GPT-OSS 120B and DeepSeek V4.1 Flash 1017 completed the bounded runs below. | [Intel B70 patch](0001-WiCi-Intel-B70.patch), [DeepSeek patch](0002-DeepSeek-V4.1-Flash-1017.patch), [benchmarks](BENCHMARKS.md) |
+| 261201.432 | [`c4dcdb2`](https://github.com/wici-ai/inferssd/commit/c4dcdb24f7bd930cee605977f360632d98f5b11b) | **Stock package launches and detects the B70.** Model inference and SSD streaming verification are pending. | [Upstream Windows x64 Vulkan release](https://github.com/wici-ai/inferssd/releases/tag/261201.432) |
+
+Match the upstream version and exact revision before applying a patch. Future patch releases will identify the upstream tag and patch revision, for example `inferssd-<upstream-tag>-b70-p1`.
+
 ## B70 test results
 
 | Model | Input tokens | Output tokens | Total run time | Prompt processing |
